@@ -9,79 +9,79 @@ from pathlib import Path
 
 training_files = {
     "HToBB": [
-        'data/raw/JetClass_5M/HToBB_120.root:tree',
-        'data/raw/JetClass_5M/HToBB_122.root:tree',
-        'data/raw/JetClass_5M/HToBB_124.root:tree',
+        '../data/JetClass_5M/HToBB_120.root:tree',
+        '../data/JetClass_5M/HToBB_122.root:tree',
+        '../data/JetClass_5M/HToBB_124.root:tree',
     ],
     "HToCC": [
-        'data/raw/JetClass_5M/HToCC_120.root:tree',
-        'data/raw/JetClass_5M/HToCC_122.root:tree',
-        'data/raw/JetClass_5M/HToCC_124.root:tree',
+        '../data/JetClass_5M/HToCC_120.root:tree',
+        '../data/JetClass_5M/HToCC_122.root:tree',
+        '../data/JetClass_5M/HToCC_124.root:tree',
     ],
     "HToGG": [
-        'data/raw/JetClass_5M/HToGG_120.root:tree',
-        'data/raw/JetClass_5M/HToGG_122.root:tree',
-        'data/raw/JetClass_5M/HToGG_124.root:tree',
+        '../data/JetClass_5M/HToGG_120.root:tree',
+        '../data/JetClass_5M/HToGG_122.root:tree',
+        '../data/JetClass_5M/HToGG_124.root:tree',
     ],
     "HToWW2Q1L": [
-        'data/raw/JetClass_5M/HToWW2Q1L_120.root:tree',
-        'data/raw/JetClass_5M/HToWW2Q1L_122.root:tree',
-        'data/raw/JetClass_5M/HToWW2Q1L_124.root:tree',
+        '../data/JetClass_5M/HToWW2Q1L_120.root:tree',
+        '../data/JetClass_5M/HToWW2Q1L_122.root:tree',
+        '../data/JetClass_5M/HToWW2Q1L_124.root:tree',
     ],
     "HToWW4Q": [
-        'data/raw/JetClass_5M/HToWW4Q_120.root:tree',
-        'data/raw/JetClass_5M/HToWW4Q_122.root:tree',
-        'data/raw/JetClass_5M/HToWW4Q_124.root:tree',
+        '../data/JetClass_5M/HToWW4Q_120.root:tree',
+        '../data/JetClass_5M/HToWW4Q_122.root:tree',
+        '../data/JetClass_5M/HToWW4Q_124.root:tree',
     ],
     "TTBar": [
-        'data/raw/JetClass_5M/TTBar_120.root:tree',
-        'data/raw/JetClass_5M/TTBar_122.root:tree',
-        'data/raw/JetClass_5M/TTBar_124.root:tree',
+        '../data/JetClass_5M/TTBar_120.root:tree',
+        '../data/JetClass_5M/TTBar_122.root:tree',
+        '../data/JetClass_5M/TTBar_124.root:tree',
     ],
     "TTBarLep": [
-        'data/raw/JetClass_5M/TTBarLep_120.root:tree',
-        'data/raw/JetClass_5M/TTBarLep_122.root:tree',
-        'data/raw/JetClass_5M/TTBarLep_124.root:tree',
+        '../data/JetClass_5M/TTBarLep_120.root:tree',
+        '../data/JetClass_5M/TTBarLep_122.root:tree',
+        '../data/JetClass_5M/TTBarLep_124.root:tree',
     ],
     "WToQQ": [
-        'data/raw/JetClass_5M/WToQQ_120.root:tree',
-        'data/raw/JetClass_5M/WToQQ_122.root:tree',
-        'data/raw/JetClass_5M/WToQQ_124.root:tree',
+        '../data/JetClass_5M/WToQQ_120.root:tree',
+        '../data/JetClass_5M/WToQQ_122.root:tree',
+        '../data/JetClass_5M/WToQQ_124.root:tree',
     ],
     "ZJetsToNuNu": [
-        'data/raw/JetClass_5M/ZJetsToNuNu_120.root:tree',
-        'data/raw/JetClass_5M/ZJetsToNuNu_122.root:tree',
-        'data/raw/JetClass_5M/ZJetsToNuNu_124.root:tree',
+        '../data/JetClass_5M/ZJetsToNuNu_120.root:tree',
+        '../data/JetClass_5M/ZJetsToNuNu_122.root:tree',
+        '../data/JetClass_5M/ZJetsToNuNu_124.root:tree',
     ],
     "ZToQQ": [
-        'data/raw/JetClass_5M/ZToQQ_120.root:tree',
-        'data/raw/JetClass_5M/ZToQQ_122.root:tree',
-        'data/raw/JetClass_5M/ZToQQ_124.root:tree',
+        '../data/JetClass_5M/ZToQQ_120.root:tree',
+        '../data/JetClass_5M/ZToQQ_122.root:tree',
+        '../data/JetClass_5M/ZToQQ_124.root:tree',
     ]
 }
 validation_files = {
-    "HToBB": ['data/raw/JetClass_5M/HToBB_123.root:tree'],
-    "HToCC": ['data/raw/JetClass_5M/HToCC_123.root:tree'],
-    "HToGG": ['data/raw/JetClass_5M/HToGG_123.root:tree'],
-    "HToWW2Q1L": ['data/raw/JetClass_5M/HToWW2Q1L_123.root:tree'],
-    "HToWW4Q": ['data/raw/JetClass_5M/HToWW4Q_123.root:tree'],
-    "TTBar": ['data/raw/JetClass_5M/TTBar_123.root:tree'],
-    "TTBarLep": ['data/raw/JetClass_5M/TTBarLep_123.root:tree'],
-    "WToQQ": ['data/raw/JetClass_5M/WToQQ_123.root:tree'],
-    "ZJetsToNuNu": ['data/raw/JetClass_5M/ZJetsToNuNu_123.root:tree'],
-    "ZToQQ": ['data/raw/JetClass_5M/ZToQQ_123.root:tree']
+    "HToBB": ['../data/JetClass_5M/HToBB_123.root:tree'],
+    "HToCC": ['../data/JetClass_5M/HToCC_123.root:tree'],
+    "HToGG": ['../data/JetClass_5M/HToGG_123.root:tree'],
+    "HToWW2Q1L": ['../data/JetClass_5M/HToWW2Q1L_123.root:tree'],
+    "HToWW4Q": ['../data/JetClass_5M/HToWW4Q_123.root:tree'],
+    "TTBar": ['../data/JetClass_5M/TTBar_123.root:tree'],
+    "TTBarLep": ['../data/JetClass_5M/TTBarLep_123.root:tree'],
+    "WToQQ": ['../data/JetClass_5M/WToQQ_123.root:tree'],
+    "ZJetsToNuNu": ['../data/JetClass_5M/ZJetsToNuNu_123.root:tree'],
+    "ZToQQ": ['../data/JetClass_5M/ZToQQ_123.root:tree']
 }
 testing_files = {
-    "HToBB": ['data/raw/JetClass_5M/HToBB_121.root:tree'],
-    "HToCC": ['data/raw/JetClass_5M/HToCC_121.root:tree'],
-    "HToGG": ['data/raw/JetClass_5M/HToGG_121.root:tree'],
-    "HToWW2Q1L": ['data/raw/JetClass_5M/HToWW2Q1L_121.root:tree'],
-    "HToWW4Q": ['data/raw/JetClass_5M/HToWW4Q_121.root:tree'],
-    "TTBar": ['data/raw/JetClass_5M/TTBar_121.root:tree'],
-    "TTBarLep": ['data/raw/JetClass_5M/TTBarLep_121.root:tree'],
-    "WToQQ": ['data/raw/JetClass_5M/WToQQ_121.root:tree'],
-    "ZJetsToNuNu": ['data/raw/JetClass_5M/ZJetsToNuNu_121.root:tree'],
-    "ZToQQ": ['data/raw/JetClass_5M/ZToQQ_121.root:tree']
+    "HToBB": ['../data/JetClass_5M/HToBB_121.root:tree'],
+    "HToCC": ['../data/JetClass_5M/HToCC_121.root:tree'],
+    "HToGG": ['../data/JetClass_5M/HToGG_121.root:tree'],
+    "HToWW2Q1L": ['../data/JetClass_5M/HToWW2Q1L_121.root:tree'],
+    "HToWW4Q": ['../data/JetClass_5M/HToWW4Q_121.root:tree'],
+    "TTBar": ['../data/JetClass_5M/TTBar_121.root:tree'],
+    "TTBarLep": ['../data/JetClass_5M/TTBarLep_121.root:tree'],
+    "WToQQ": ['../data/JetClass_5M/WToQQ_121.root:tree'],
+    "ZJetsToNuNu": ['../data/JetClass_5M/ZJetsToNuNu_121.root:tree'],
+    "ZToQQ": ['../data/JetClass_5M/ZToQQ_121.root:tree']
 }
 class_labels = [
     "HToBB",
@@ -117,10 +117,10 @@ def process_chunk(chunk, category):
         this_node, adjacent_node = np.where(
             ~np.eye(amount_of_particles, dtype=bool)
         )
-        edge_index = torch.tensor(np.stack([this_node, adjacent_node]), dtype=torch.long)
+        hyperedge_index = torch.tensor(np.stack([this_node, adjacent_node]), dtype=torch.long)
         particle_graph = Data(
             x=torch.tensor(x, dtype=torch.float32),
-            edge_index = edge_index,
+            hyperedge_index = hyperedge_index,
             y = torch.tensor([target], dtype=torch.long))
         graphs.append(particle_graph)
 
