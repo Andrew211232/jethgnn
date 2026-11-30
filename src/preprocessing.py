@@ -106,17 +106,17 @@ def process_chunk(chunk, category):
     if len(feature_names) != 16:
         raise ValueError("16 features not found")
     graphs = []
-
+    skipped_particle_count = 0
     for jet in range(len(chunk)):
         particle_features = [ak.to_numpy(chunk[name][jet]) for name in feature_names] # gets the features of each particle
         check_length = [len(feature) for feature in particle_features]
         if len(set(check_length)) != 1:
             raise ValueError(f"Inconsistent particle feature lengths for jet {jet}: {check_length}")
         x = np.stack(particle_features, axis=-1)
-
         amount_of_particles = x.shape[0] # used for iteration over the set of particles
         if amount_of_particles < 8:
-            raise ValueError(f"There are not 3 particles in this jet - {jet}.")
+            skipped_particle_count += 1
+            continue
 
         eta = x[:, feature_names.index("part_deta")]
         phi = x[:, feature_names.index("part_dphi")]
@@ -137,7 +137,7 @@ def process_chunk(chunk, category):
             num_hyperedges = amount_of_particles,
             y = torch.tensor([target], dtype=torch.long))
         graphs.append(particle_graph)
-
+    print(f"Skipped {skipped_particle_count} particles")
     return graphs
 
 def get_mean_std(files, step=1000):
