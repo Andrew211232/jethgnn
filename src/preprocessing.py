@@ -7,6 +7,7 @@ import os
 import random
 from pathlib import Path
 
+random.seed(40328)
 training_files = {
     "HToBB": [
         '../data/JetClass_5M/HToBB_120.root:tree',
@@ -165,6 +166,27 @@ def get_mean_std(files, step=1000):
     return torch.tensor(mean, dtype=torch.float32), torch.tensor(std, dtype=torch.float32)
 
 
+def save_for_quick_testing(files, output_dir, step=1000):
+    os.makedirs(output_dir, exist_ok=True)
+    for category, file_list in files.items():
+        iterator = uproot.iterate(
+            file_list, filter_name=["part_*", "label_*"], step_size=step,
+        )
+        chunk_number = 0
+        quick_chunk_number = 0
+        for chunk in iterator:
+            if chunk_number % 10 == 0:
+                choice = random.randint(0,9)
+            if chunk_number % 10 == choice:
+                graphs = process_chunk(chunk, category)
+                save_path = os.path.join(output_dir, f"{category}_{quick_chunk_number}.pt")
+                torch.save(graphs, save_path)
+                quick_chunk_number += 1
+            chunk_number += 1
+    print(f"finished quick preprocessing {output_dir}")
+
+
+
 def preprocess_and_save(files, output_dir, step=1000):
     os.makedirs(output_dir, exist_ok=True)
     for category, file_list in files.items():
@@ -190,6 +212,8 @@ if __name__ == "__main__":
         "class_names": class_labels
     }, processed_dir / "normalization.pt")
 
+    save_for_quick_testing(training_files, processed_dir / "quick_processed_training")
+    save_for_quick_testing(validation_files, processed_dir / "quick_processed_validation")
     preprocess_and_save(training_files, processed_dir / "processed_training")
     preprocess_and_save(validation_files, processed_dir / "processed_validation")
     preprocess_and_save(testing_files, processed_dir / "processed_testing")

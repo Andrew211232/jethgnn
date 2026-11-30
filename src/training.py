@@ -14,6 +14,15 @@ normalization = torch.load("data/processed/normalization.pt", weights_only=True)
 mean = normalization["mean"]
 std = normalization["std"]
 
+# Use quick mode for finding good hyperparameters, then switch to full dataset for final training
+quick_mode = True
+if quick_mode:
+    training_files = "data/processed/quick_processed_training"
+    validation_files = "data/processed/quick_processed_validation"
+else:
+    training_files = "data/processed/processed_training"
+    validation_files = "data/processed/processed_validation"
+
 random.seed(12345)
 np.random.seed(12345)
 torch.manual_seed(12345)
@@ -37,7 +46,7 @@ for epoch in range(EPOCHS):
     train_graphs = 0
     train_correct = 0
     train_total = 0
-    training_graph_list = models.load_random_chunks("data/processed/processed_training")
+    training_graph_list = models.load_random_chunks(training_files)
     for graph in training_graph_list:
         if not graph:
             continue
@@ -64,7 +73,7 @@ for epoch in range(EPOCHS):
     correct = 0
     total = 0
     validation_graphs = 0
-    validation_graph_list = models.load_random_chunks("data/processed/processed_validation")
+    validation_graph_list = models.load_random_chunks(validation_files)
     with torch.no_grad():
         for graph in validation_graph_list:
             if not graph:
