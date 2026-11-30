@@ -171,57 +171,58 @@ plt.legend()
 plt.grid()
 plt.savefig('outputs/accuracy.png', dpi=300)
 
-# Confusion Matrix
-classes = normalization["class_names"]
-cm = confusion_matrix(test_targets, test_predictions, labels = range(len(classes)))
-cm_norm = cm.astype(float) / cm.sum(axis=1, keepdims=True)
-plt.figure(figsize=(8,8))
-plt.imshow(cm_norm, vmin=0, vmax=1)
-plt.colorbar()
-plt.xticks(range(10), classes, rotation=45)
-plt.yticks(range(10), classes)
-plt.title("Confusion Matrix")
-plt.xlabel("Predicted")
-plt.ylabel("True")
-plt.savefig('outputs/confusion_matrix.png', dpi=300)
+if test_mode:
+    # Confusion Matrix
+    classes = normalization["class_names"]
+    cm = confusion_matrix(test_targets, test_predictions, labels = range(len(classes)))
+    cm_norm = cm.astype(float) / cm.sum(axis=1, keepdims=True)
+    plt.figure(figsize=(8,8))
+    plt.imshow(cm_norm, vmin=0, vmax=1)
+    plt.colorbar()
+    plt.xticks(range(10), classes, rotation=45)
+    plt.yticks(range(10), classes)
+    plt.title("Confusion Matrix")
+    plt.xlabel("Predicted")
+    plt.ylabel("True")
+    plt.savefig('outputs/confusion_matrix.png', dpi=300)
 
-# Per-Class Accuracy
-per_class_accuracy = cm.diagonal() / cm.sum(axis=1)
-for name, acc in zip(classes, per_class_accuracy):
-    print(f"{name:15s}: {acc:.3f}")
-plt.figure(figsize=(10,5))
-plt.bar(classes, per_class_accuracy)
-plt.xticks(rotation=45)
-plt.ylabel("Accuracy")
-plt.ylim(0,1)
-plt.title("Per Class Accuracy")
-plt.grid(axis="y")
-plt.savefig('outputs/per_class_accuracy.png', dpi=300)
+    # Per-Class Accuracy
+    per_class_accuracy = cm.diagonal() / cm.sum(axis=1)
+    for name, acc in zip(classes, per_class_accuracy):
+        print(f"{name:15s}: {acc:.3f}")
+    plt.figure(figsize=(10,5))
+    plt.bar(classes, per_class_accuracy)
+    plt.xticks(rotation=45)
+    plt.ylabel("Accuracy")
+    plt.ylim(0,1)
+    plt.title("Per Class Accuracy")
+    plt.grid(axis="y")
+    plt.savefig('outputs/per_class_accuracy.png', dpi=300)
 
-# ROC and AUC metrics
-plt.figure(figsize=(10,8))
-for i, target in enumerate(normalization["class_names"]):
-    plt.plot(fpr[i], tpr[i], label=f"{target} (AUC = {roc_auc[i]:.3f})")
-plt.plot([0,1],[0,1], linestyle="--", label="Random Classifier")
-plt.title("ROC Curve")
-plt.xlabel("False Positive Rate")
-plt.ylabel("True Positive Rate")
-plt.legend(loc="lower right")
-plt.grid(alpha=0.25)
-plt.xlim([0, 1])
-plt.ylim([0,1])
-plt.tight_layout()
-plt.savefig('outputs/ROC.png', dpi=300)
+    # ROC and AUC metrics
+    plt.figure(figsize=(10,8))
+    for i, target in enumerate(normalization["class_names"]):
+        plt.plot(fpr[i], tpr[i], label=f"{target} (AUC = {roc_auc[i]:.3f})")
+    plt.plot([0,1],[0,1], linestyle="--", label="Random Classifier")
+    plt.title("ROC Curve")
+    plt.xlabel("False Positive Rate")
+    plt.ylabel("True Positive Rate")
+    plt.legend(loc="lower right")
+    plt.grid(alpha=0.25)
+    plt.xlim([0, 1])
+    plt.ylim([0,1])
+    plt.tight_layout()
+    plt.savefig('outputs/ROC.png', dpi=300)
 
-# Predicted Score Histogram
-plt.figure(figsize=(10,8))
-for i, target in enumerate(normalization["class_names"]):
-    class_scores = test_probabilities[test_targets == i, i]
-    plt.hist(class_scores, bins=50, range=(0,1), alpha=0.4, density=True, label=target)
-plt.title("Predicted Scores")
-plt.ylabel("Probability Density")
-plt.xlabel("Predicted Probability")
-plt.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
-plt.grid(alpha=0.3)
-plt.tight_layout()
-plt.savefig('outputs/score_histogram.png', dpi=300)
+    # Predicted Score Histogram
+    plt.figure(figsize=(10,8))
+    for i, target in enumerate(normalization["class_names"]):
+        class_scores = test_probabilities[test_targets == i, i]
+        plt.hist(class_scores, bins=50, range=(0,1), alpha=0.4, density=True, label=target)
+    plt.title("Predicted Scores")
+    plt.ylabel("Probability Density")
+    plt.xlabel("Predicted Probability")
+    plt.legend(loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2)
+    plt.grid(alpha=0.3)
+    plt.tight_layout()
+    plt.savefig('outputs/score_histogram.png', dpi=300)
