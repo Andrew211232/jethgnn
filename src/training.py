@@ -19,15 +19,19 @@ quick_mode = True
 if quick_mode:
     training_files = "data/processed/quick_processed_training"
     validation_files = "data/processed/quick_processed_validation"
+    checkpoint = "data/processed/quick_best_model.pt"
 else:
     training_files = "data/processed/processed_training"
     validation_files = "data/processed/processed_validation"
+    checkpoint = "data/processed/best_model.pt"
+
+test_mode = False
 
 random.seed(12345)
 np.random.seed(12345)
 torch.manual_seed(12345)
 EPOCHS = 14
-model = models.JetClassGNN(mean, std)
+model = models.JetClassHGNN(mean, std)
 model = model.to(gpu_or_cpu)
 best_model = models.EarlyStopping(patience=5, delta_min=1e-4)
 
@@ -90,7 +94,7 @@ for epoch in range(EPOCHS):
                 total += len(targets)
         validation_loss /= validation_graphs
         if validation_loss < best_model.best_model - best_model.delta_min:
-            torch.save(model.state_dict(), "data/processed/best_model.pt")
+            torch.save(model.state_dict(), checkpoint)
         best_model(validation_loss)
     print(f"Epoch {epoch}   ", f"training loss: {train_loss:.4f}   ", f"training accuracy: {train_correct/train_total:.4f}   ",f"validation loss: {validation_loss:.4f}   ", f"validation accuracy: {correct/total:.4f}")
     train_losses.append(train_loss)
@@ -100,49 +104,50 @@ for epoch in range(EPOCHS):
         print(f"Early Stopping at {EPOCHS}")
         break
 # Testing Phase
-model.load_state_dict(torch.load("data/processed/best_model.pt", map_location=gpu_or_cpu, weights_only=True))
-model.eval()
-testing_loss = 0
-test_correct = 0
-test_total = 0
-test_graphs = 0
-test_probabilities = []
-test_predictions = []
-test_targets = []
-testing_graph_list = models.load_random_chunks("data/processed/processed_testing")
-with torch.no_grad():
-    for graph in testing_graph_list:
-        if not graph:
-            continue
-        loader = DataLoader(graph, batch_size = 8, shuffle=False)
-        for batch in loader:
-            batch = batch.to(gpu_or_cpu)
-            output = model(batch)
-            targets = batch.y.view(-1)
-            testing_loss += loss_function(output, targets).item() * batch.num_graphs
-            test_graphs += batch.num_graphs
-            test_probabilities.append(nn.Softmax(dim=1)(output).detach().cpu().numpy())
-            prediction = output.argmax(dim=1)
-            test_predictions.extend(prediction.detach().cpu().numpy())
-            test_targets.extend(targets.detach().cpu().numpy())
-            test_correct += (prediction == targets).sum().item()
-            test_total += len(targets)
-testing_loss /= test_graphs
-test_probabilities = np.concatenate(test_probabilities, axis=0)
-test_targets = np.array(test_targets)
-tpr = {}
-fpr = {}
-roc_auc = {}
-for i in range(10):
-    targets_binary = (test_targets == i).astype(int)
-    fpr[i], tpr[i], _ = roc_curve(targets_binary, test_probabilities[:,i])
-    roc_auc[i] = auc(fpr[i], tpr[i])
-for i, target in enumerate(normalization["class_names"]):
-    print (f"{target:15s}: AUC = {roc_auc[i]:.4f}")
-print(
-    f"Test loss: {testing_loss:.4f}    "
-    f"Test accuracy: {test_correct/test_total:.4f}"
-)
+if test_mode:
+    model.load_state_dict(torch.load(checkpoint, map_location=gpu_or_cpu, weights_only=True))
+    model.eval()
+    testing_loss = 0
+    test_correct = 0
+    test_total = 0
+    test_graphs = 0
+    test_probabilities = []
+    test_predictions = []
+    test_targets = []
+    testing_graph_list = models.load_random_chunks("data/processed/processed_testing")
+    with torch.no_grad():
+        for graph in testing_graph_list:
+            if not graph:
+                continue
+            loader = DataLoader(graph, batch_size = 8, shuffle=False)
+            for batch in loader:
+                batch = batch.to(gpu_or_cpu)
+                output = model(batch)
+                targets = batch.y.view(-1)
+                testing_loss += loss_function(output, targets).item() * batch.num_graphs
+                test_graphs += batch.num_graphs
+                test_probabilities.append(nn.Softmax(dim=1)(output).detach().cpu().numpy())
+                prediction = output.argmax(dim=1)
+                test_predictions.extend(prediction.detach().cpu().numpy())
+                test_targets.extend(targets.detach().cpu().numpy())
+                test_correct += (prediction == targets).sum().item()
+                test_total += len(targets)
+    testing_loss /= test_graphs
+    test_probabilities = np.concatenate(test_probabilities, axis=0)
+    test_targets = np.array(test_targets)
+    tpr = {}
+    fpr = {}
+    roc_auc = {}
+    for i in range(10):
+        targets_binary = (test_targets == i).astype(int)
+        fpr[i], tpr[i], _ = roc_curve(targets_binary, test_probabilities[:,i])
+        roc_auc[i] = auc(fpr[i], tpr[i])
+    for i, target in enumerate(normalization["class_names"]):
+        print (f"{target:15s}: AUC = {roc_auc[i]:.4f}")
+    print(
+        f"Test loss: {testing_loss:.4f}    "
+        f"Test accuracy: {test_correct/test_total:.4f}"
+    )
 
 # Training Loss vs Validation Loss
 plt.figure(figsize=(8,5))
