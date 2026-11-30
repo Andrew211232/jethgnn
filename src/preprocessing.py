@@ -2,10 +2,10 @@ import uproot
 import numpy as np
 import awkward as ak
 import torch
-from torch_geometric.data import Data
 import os
 import random
 from pathlib import Path
+from models import HypergraphData
 
 random.seed(40328)
 training_files = {
@@ -115,13 +115,26 @@ def process_chunk(chunk, category):
         x = np.stack(particle_features, axis=-1)
 
         amount_of_particles = x.shape[0] # used for iteration over the set of particles
-        this_node, adjacent_node = np.where(
-            ~np.eye(amount_of_particles, dtype=bool)
-        )
-        hyperedge_index = torch.tensor(np.stack([this_node, adjacent_node]), dtype=torch.long)
-        particle_graph = Data(
+        if amount_of_particles < 3:
+            raise ValueError(f"There are not 3 particles in this jet - {jet}.")
+
+        eta = x[:, feature_names.index("part_deta")]
+        phi = x[:, feature_names.index("part_dphi")]
+        deta = eta[:, None] - eta[None, :]
+        dphi = phi[:, None] - phi[None, :]
+        dphi = (dphi + np.pi) % (2 * np.pi) - np.pi # Normalizes to 2pi
+        distance = dphi**2 + deta**2
+        np.fill_diagonal(distance, np.inf)
+
+        neighbors = np.argsort(distance, axis=1)[:, :2]
+        node = np.column_stack((np.arange(amount_of_particles), neighbors)).flatten()
+        hyperedges = np.repeat(np.arange(amount_of_particles), 3)
+
+        hyperedge_index = torch.tensor(np.stack([node, hyperedges]), dtype=torch.long)
+        particle_graph = HypergraphData(
             x=torch.tensor(x, dtype=torch.float32),
             hyperedge_index = hyperedge_index,
+            num_hyperedges = amount_of_particles,
             y = torch.tensor([target], dtype=torch.long))
         graphs.append(particle_graph)
 
@@ -170,7 +183,7 @@ def save_for_quick_testing(files, output_dir, step=1000):
     os.makedirs(output_dir, exist_ok=True)
     for category, file_list in files.items():
         iterator = uproot.iterate(
-            file_list, filter_name=["part_*", "label_*"], step_size=step,
+            file_list, filter_name=["part_*"], step_size=step,
         )
         chunk_number = 0
         quick_chunk_number = 0
@@ -191,7 +204,7 @@ def preprocess_and_save(files, output_dir, step=1000):
     os.makedirs(output_dir, exist_ok=True)
     for category, file_list in files.items():
         iterator = uproot.iterate(
-            file_list, filter_name=["part_*", "label_*"], step_size=step,
+            file_list, filter_name=["part_*"], step_size=step,
         )
         chunk_number = 0
         for chunk in iterator:

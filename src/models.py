@@ -16,6 +16,14 @@ def load_random_chunks(directory, chunks_per_group=10):
         random.shuffle(graph_output)
         yield graph_output
 
+# new class needed to deal with the nature of the hyperedge array
+class HypergraphData(Data):
+    def __inc__(self, key, value, *args, **kwargs):
+        if key == "hyperedge_index":
+            return value.new_tensor([self.num_nodes], [self.num_hyperedges])
+        return super().__inc__(key, value, *args, **kwargs)
+
+
 class EarlyStopping: # I could also implement this directly into the code
     def __init__(self, patience, delta_min):
         self.patience = patience
