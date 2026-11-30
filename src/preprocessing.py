@@ -115,7 +115,7 @@ def process_chunk(chunk, category):
         x = np.stack(particle_features, axis=-1)
 
         amount_of_particles = x.shape[0] # used for iteration over the set of particles
-        if amount_of_particles < 3:
+        if amount_of_particles < 8:
             raise ValueError(f"There are not 3 particles in this jet - {jet}.")
 
         eta = x[:, feature_names.index("part_deta")]
@@ -126,9 +126,9 @@ def process_chunk(chunk, category):
         distance = dphi**2 + deta**2
         np.fill_diagonal(distance, np.inf)
 
-        neighbors = np.argsort(distance, axis=1)[:, :2]
+        neighbors = np.argsort(distance, axis=1)[:, :7]
         node = np.column_stack((np.arange(amount_of_particles), neighbors)).flatten()
-        hyperedges = np.repeat(np.arange(amount_of_particles), 3)
+        hyperedges = np.repeat(np.arange(amount_of_particles), 8)
 
         hyperedge_index = torch.tensor(np.stack([node, hyperedges]), dtype=torch.long)
         particle_graph = HypergraphData(
