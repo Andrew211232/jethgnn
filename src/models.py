@@ -1,7 +1,7 @@
 import torch
 import glob, os
 from torch_geometric.nn import global_mean_pool, HypergraphConv
-from torch.geometric.data import Data
+from torch_geometric.data import Data
 import torch.nn as nn
 import random
 
